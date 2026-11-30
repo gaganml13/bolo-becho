@@ -1,0 +1,18 @@
+services:
+  bolobecho:
+    build: .
+    ports:
+      - "8787:8787"
+    env_file:
+      - path: server/.env # SARVAM_API_KEY, ANTHROPIC_API_KEY (optional)
+        required: false
+    environment:
+      DATA_DIR: /data
+      # Absolute links in ONDC JSON, e.g. https://bolobecho.example; defaults to the request's host.
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+    volumes:
+      - bolobecho-data:/data # bolobecho.db + uploads/
+    restart: unless-stopped
+
+volumes:
+  bolobecho-data:

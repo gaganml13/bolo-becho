@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base rules carried over from the Stitch export's inline <style> block. */
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #fef8f1;
+  }
+  body {
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    /* Same as the export's <body class="font-body-md text-on-surface">: family only, no size/line-height */
+    @apply font-body-md text-on-surface;
+  }
+  /* On wider screens the app sits in a phone-width column. */
+  @media (min-width: 480px) {
+    html,
+    body {
+      background-color: #e7e2db;
+    }
+  }
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  /* Kept in the base layer like the export, so padding utilities (py-3 etc.) on the same element still win. */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+}
